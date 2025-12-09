@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agenda de Avisos</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Agenda de Avisos</h1>
+        <p class="lead">Registre e organize avisos importantes para funcionários/membros.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LISTA -->
+      <section class="card" aria-labelledby="lista-title">
+        <div class="top-controls">
+          <div>
+            <h2 id="lista-title">Avisos</h2>
+
+            <div class="list-controls">
+              <div class="filters">
+                <input id="filter-date" type="date" class="small">
+                <input id="filter-recipient" type="text" placeholder="Filtrar por destinatário" class="small">
+              </div>
+              <button id="clear-filters" class="ghost small">Limpar</button>
+            </div>
+          </div>
+
+          <div>
+            <button id="export-btn" class="small">Exportar CSV</button>
+            <button id="clear-all" class="small ghost">Apagar Todos</button>
+          </div>
+        </div>
+
+        <div id="list-area">
+          <table id="aviso-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Data</th>
+                <th>Destinatários</th>
+                <th>Prioridade</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+
+          <div id="no-data" class="no-data">Nenhum aviso encontrado.</div>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <aside class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Registrar aviso</h2>
+
+        <form id="aviso-form">
+          <input type="hidden" id="aviso-id">
+
+          <div class="field">
+            <label for="title">Título</label>
+            <input id="title" required maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="description">Descrição</label>
+            <textarea id="description" rows="4"></textarea>
+          </div>
+
+          <div class="field double">
+            <div>
+              <label for="date">Data</label>
+              <input id="date" type="date" required>
+            </div>
+            <div>
+              <label for="time">Hora</label>
+              <input id="time" type="time">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="recipients">Destinatários (separe por vírgula)</label>
+            <input id="recipients">
+          </div>
+
+          <div class="field">
+            <label for="priority">Prioridade</label>
+            <select id="priority">
+              <option value="low">Baixa</option>
+              <option value="normal" selected>Normal</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Salvar aviso</button>
+            <button type="button" id="reset-btn" class="ghost">Limpar</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <footer>Agenda de Avisos • Salvo localmente no seu navegador</footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
